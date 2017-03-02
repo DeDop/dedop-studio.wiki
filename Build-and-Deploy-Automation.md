@@ -1,36 +1,36 @@
 # Background
-There are two components in DeDop software: **backend/cli** and **front end**. The backend component can be used by itself. It comprises mostly Python codebase and can be found in [dedop-core](https://github.com/DeDop/dedop-core). The frontend component, however, has a dependency on the backend component. It is basically a frontend desktop application that uses Electron with multiple web technologies behind it. The codes are written in Typescript. 
+There are two components in DeDop software: **back-end/cli** and **front-end**. The back-end component can be used by itself. It comprises mostly Python codebase and can be found in [dedop-core](https://github.com/DeDop/dedop-core). The frontend component, however, has a dependency on the back-end component. It is basically a frontend desktop application that uses Electron with multiple web technologies behind it. The codes are written in Typescript. 
 
 # Automation
-The target operating system for DeDop Software Windows, OSX, and Linux. Due to this multi-platform nature of the software, we want to ensure that build and deployment automation is in place. For this, we have utilised Travis CI and Appveyor for the builds. Deployment is done after each build (for the backend element) to Anaconda Cloud.
+The target operating system for DeDop Software Windows, OSX, and Linux. Due to this multi-platform nature of the software, we want to ensure that build and deployment automation is in place. For this, we have utilised Travis CI and Appveyor for the builds. Deployment is done after each build (for the back-end element) to Anaconda Cloud.
 
 # Current Automation Status (02.03.2017)
-- [x] backend build Linux [![Build Status](https://travis-ci.org/DeDop/dedop-conda.svg?branch=master)](https://travis-ci.org/DeDop/dedop-conda)
-- [x] backend build OSX [![Build Status](https://travis-ci.org/DeDop/dedop-conda.svg?branch=master)](https://travis-ci.org/DeDop/dedop-conda)
-- [x] backend build Windows [![Build status](https://ci.appveyor.com/api/projects/status/t5kgos0p7d6gs3dn?svg=true)](https://ci.appveyor.com/project/hans-permana/dedop-conda)
-- [x] backend conda upload Linux [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop/badges/version.svg)](https://anaconda.org/dedop/dedop)
-- [x] backend conda upload OSX [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop/badges/version.svg)](https://anaconda.org/dedop/dedop)
-- [x] backend conda upload Windows [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop/badges/version.svg)](https://anaconda.org/dedop/dedop)
-- [x] backend installer upload Linux [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
-- [x] backend installer upload OSX [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
-- [x] backend installer upload Windows [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
-- [ ] frontend installer build Linux
-- [ ] frontend installer build OSX
-- [ ] frontend installer build Windows
-- [ ] frontend installer upload Linux
-- [ ] frontend installer upload OSX
-- [ ] frontend installer upload Windows
+- [x] back-end build Linux [![Build Status](https://travis-ci.org/DeDop/dedop-conda.svg?branch=master)](https://travis-ci.org/DeDop/dedop-conda)
+- [x] back-end build OSX [![Build Status](https://travis-ci.org/DeDop/dedop-conda.svg?branch=master)](https://travis-ci.org/DeDop/dedop-conda)
+- [x] back-end build Windows [![Build status](https://ci.appveyor.com/api/projects/status/t5kgos0p7d6gs3dn?svg=true)](https://ci.appveyor.com/project/hans-permana/dedop-conda)
+- [x] back-end conda upload Linux [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop/badges/version.svg)](https://anaconda.org/dedop/dedop)
+- [x] back-end conda upload OSX [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop/badges/version.svg)](https://anaconda.org/dedop/dedop)
+- [x] back-end conda upload Windows [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop/badges/version.svg)](https://anaconda.org/dedop/dedop)
+- [x] back-end installer upload Linux [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
+- [x] back-end installer upload OSX [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
+- [x] back-end installer upload Windows [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
+- [ ] front-end installer build Linux
+- [ ] front-end installer build OSX
+- [ ] front-end installer build Windows
+- [ ] front-end installer upload Linux
+- [ ] front-end installer upload OSX
+- [ ] front-end installer upload Windows
 
-# Frontend installation workflow
+# Front-end installation workflow
 There are two options:
-## Electron installer with bundled backend
-The backend component is bundled into the front end installer. The installation workflow is as follows:
+## Electron installer with bundled back-end
+The back-end component is bundled into the front-end installer. The installation workflow is as follows:
 
 1. One click electron install
-2. Internally it will check if there is an existing DeDop backend
-    * if not, install backend
-3. Start backend component
-4. Start front end
+2. Internally it will check if there is an existing DeDop back-end
+    * if not, install back-end
+3. Start back-end component
+4. Start front-end
 
 ### Advantages
 
@@ -40,23 +40,25 @@ The backend component is bundled into the front end installer. The installation 
 ### Disadvantages
 
 * installer is really fat (ca. 1GB) - takes longer to build and to download the installer, may also be a space issue in the Anaconda cloud
-* backend component installation has to run under the same privilege as the frontend installation
+* back-end component installation has to run under the same privilege as the front-end installation
 
 ## Electron installer by itself
-The backend component is available as a separate component, so front end installer will have purely front end components.
+The back-end component is available as a separate component, so front-end installer will have purely front-end components.
 
 1. One click electron install
-2. Internally it will check if there is an existing DeDop backend
-    * if not, download backend installer
-    * after download is finished, install backend
-    * if not successful (eg. due to permission issue), then exit front end installation
-3. Start backend component
-4. Start front end 
+2. Internally it will check if there is an existing DeDop back-end 
+    * if not, download back-end installer
+    * after download is finished, install back-end 
+    * if not successful (eg. due to permission issue), then exit front-end installation
+3. Start back-end component
+4. Start front-end 
 
 ### Advantages
 
-* front end installer is purely for front end component - smaller in size
+* front-end installer is purely for front-end component - smaller in size
 
 ### Disadvantages
 
-* first time installation will need to download the backend installer
+* first time installation will need to download the back-end installer
+
+# Front-end and back-end 
