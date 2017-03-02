@@ -62,3 +62,17 @@ The back-end component is available as a separate component, so front-end instal
 * first time installation will need to download the back-end installer
 
 # Front-end and back-end 
+Front-end component needs to know which back-end component has been installed, to ensure it has the right version of back-end. This is done by creating a directory structure under .dedop directory with the version information and the path to the back-end executable. The directory is structured as follows:
+```
+~/.dedop
+   |- workspaces
+      |- default
+   |- config.py
+   |- dedop-prefs.json
+   |- 0.5
+      |- dedop.info
+   |- 0.6
+      |- dedop.info
+```
+In `dedop-prefs.json` file, which back-end version to be used can be configured.
+Inside the `dedop.info` file, the path to the `dedop-webapi` of the corresponding version is stated.
