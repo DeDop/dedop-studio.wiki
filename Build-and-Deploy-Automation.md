@@ -14,9 +14,9 @@ The target operating system for DeDop Software Windows, OSX, and Linux. Due to t
 - [x] back-end installer upload Linux [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
 - [x] back-end installer upload OSX [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
 - [x] back-end installer upload Windows [![Anaconda-Server Badge](https://anaconda.org/dedop/dedop-installer/badges/version.svg)](https://anaconda.org/dedop/dedop-installer)
-- [ ] front-end installer build Linux
-- [ ] front-end installer build OSX
-- [ ] front-end installer build Windows
+- [x] front-end installer build Linux [![Build Status](https://travis-ci.org/DeDop/dedop-studio.svg?branch=master)](https://travis-ci.org/DeDop/dedop-studio)
+- [x] front-end installer build OSX [![Build Status](https://travis-ci.org/DeDop/dedop-studio.svg?branch=master)](https://travis-ci.org/DeDop/dedop-studio)
+- [x] front-end installer build Windows [![Build status](https://ci.appveyor.com/api/projects/status/sc73gbyll4jgheuc?svg=true)](https://ci.appveyor.com/project/hans-permana/dedop-studio-umje6)
 - [ ] front-end installer upload Linux
 - [ ] front-end installer upload OSX
 - [ ] front-end installer upload Windows
