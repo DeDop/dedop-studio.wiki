@@ -17,9 +17,9 @@ The target operating system for DeDop Software Windows, OSX, and Linux. Due to t
 - [x] front-end installer build Linux [![Build Status](https://travis-ci.org/DeDop/dedop-studio.svg?branch=master)](https://travis-ci.org/DeDop/dedop-studio)
 - [x] front-end installer build OSX [![Build Status](https://travis-ci.org/DeDop/dedop-studio.svg?branch=master)](https://travis-ci.org/DeDop/dedop-studio)
 - [x] front-end installer build Windows [![Build status](https://ci.appveyor.com/api/projects/status/sc73gbyll4jgheuc?svg=true)](https://ci.appveyor.com/project/hans-permana/dedop-studio-umje6)
-- [ ] front-end installer upload Linux
-- [ ] front-end installer upload OSX
-- [ ] front-end installer upload Windows
+- [X] front-end installer upload Linux (FTP)
+- [X] front-end installer upload OSX (FTP)
+- [X] front-end installer upload Windows (FTP)
 
 # Front-end installation workflow
 There are two options:
